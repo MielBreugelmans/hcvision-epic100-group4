@@ -3,8 +3,6 @@
 Action Recognition (AR) and Short-Term Action Anticipation (STA) on EPIC-KITCHENS-100, video modality only.
 KU Leuven, R&D Experience: HCVISION 2026–2027, group 4.
 
-> **Status: work in progress.** Sections marked TODO are still being filled in.
-
 ## Final solution
 
 | Task | Model | Weights |
@@ -20,8 +18,7 @@ recognition/     AR training: TSM and VideoMAE scripts, frozen-backbone and TSM 
 anticipation/    STA training: ???
 ensemble/        late fusion of TSM + VideoMAE logits
 results/         configs, training histories and test metrics of every run in the report
-third_party/tsm/ TSM code (ops/) from mit-han-lab/temporal-shift-module
-weights/         downloaded checkpoints go here (not in git)
+weights/         downloaded checkpoints from release and put in here
 ```
 
 ## 1. Installation
@@ -50,6 +47,6 @@ TODO: one row per experiment in the report → command → folder in `results/`.
 ## Acknowledgements
 
 - TSM: Lin et al., *TSM: Temporal Shift Module for Efficient Video Understanding*, ICCV 2019 —
-  code in `third_party/tsm/` from https://github.com/mit-han-lab/temporal-shift-module.
+  code from https://github.com/mit-han-lab/temporal-shift-module.
 - VideoMAE: Tong et al., NeurIPS 2022 — checkpoint `MCG-NJU/videomae-base-finetuned-ssv2` from Hugging Face.
-- Generative AI (GitHub Copilot, Claude) was used for parts of the code; TODO: describe where.
+- Generative AI (GitHub Copilot, Claude) was used for parts of the code. If so, it was mentioned with a comment.
