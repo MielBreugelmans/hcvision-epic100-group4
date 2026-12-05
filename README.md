@@ -241,30 +241,10 @@ python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name <run> 
 | Aug. + Cosine + LS 0.1 | `--mode full --epochs 10 --cosine --label-smoothing 0.1` | `mae_final_full_aug_cosine_ls01` |
 | Aug. + Cosine + LS 0.1 + Mixup + CutMix, 20 epochs (**used in the final ensemble**) | `--mode full --epochs 20 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0` | `mae_final_full_aug_cosine_ls01_mix_e20` |
 
-**Frozen backbone** (Tables *videomae_frozen_heads* and *videomae_frozen_vs_finetune*)
+**Frozen backbone** (Table *videomae_frozen_vs_finetune*)
 
-These experiments use `recognition/VideoMAE/VideoMAE_SSv2.ipynb`. The notebook extracts the features of the frozen
-backbone once (cached in `features/`) and then trains only the verb and noun heads on them (50 epochs). The notebook
-uses linear heads (the baseline row). For the MLP rows, define
-
-```python
-def mlp_head(in_dim, out_dim, hidden=512, p=0.5):
-    return nn.Sequential(nn.Linear(in_dim, hidden), nn.GELU(), nn.Dropout(p), nn.Linear(hidden, out_dim))
-```
-
-and replace the heads (`self.verb_classifier` / `self.noun_classifier` in `VideoMAEForEpicKitchens`, and
-`model.verb_classifier` / `model.noun_classifier` in the cell that retrains on all data):
-
-| Head | Verb / noun head |
-|---|---|
-| Linear (baseline) | `nn.Linear(768, 97)` / `nn.Linear(768, 300)` |
-| MLP, 512 hidden, dropout 0.5 | `mlp_head(768, 97)` / `mlp_head(768, 300)` |
-| MLP, 512 hidden, dropout 0.3 | `mlp_head(768, 97, p=0.3)` / `mlp_head(768, 300, p=0.3)` |
-| MLP, 1024 hidden, dropout 0.5 | `mlp_head(768, 97, hidden=1024)` / `mlp_head(768, 300, hidden=1024)` |
-
-The last part of the notebook retrains the heads on all training data and writes the Codabench submission to
-`runs/mae_frozen_final_full_mlp/`; for the submission in the report, use the MLP head with 512 hidden units and
-dropout 0.5.
+This experiment uses `recognition/VideoMAE/VideoMAE_SSv2.ipynb`. The notebook extracts the features of the frozen
+backbone once (cached in `features/`) and then trains only two linear heads on them, `nn.Linear(768, 97)` for verbs and `nn.Linear(768, 300)` for nouns, for 50 epochs. The last part of the notebook retrains the heads on all training data and writes the Codabench submission to `runs/mae_frozen_final_full/`.
 
 #### 3.1.3 Ensemble
 
