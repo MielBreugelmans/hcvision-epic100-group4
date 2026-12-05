@@ -1,0 +1,94 @@
+Python:
+Python 3.14.2
+Torch:
+2.14.1+cu126
+CUDA:
+True
+TorchCodec:
+0.17.0+cu126
+cuda
+['P01' 'P02' 'P03' 'P04' 'P05' 'P06' 'P07' 'P08' 'P09' 'P10' 'P11' 'P12'
+ 'P13' 'P14' 'P15' 'P16' 'P17' 'P19' 'P20' 'P21' 'P22' 'P23' 'P24' 'P25'
+ 'P26' 'P27' 'P28' 'P29' 'P30' 'P31' 'P35' 'P37']
+<class 'numpy.ndarray'>
+<class 'list'>
+<class 'pandas.DataFrame'>
+32
+[29 15 24 17  8  9 30 25 12  0  4 16  5 13 11 23  1  2 26  3 21 27 22 18
+ 31 20  7 10 14 28 19  6]
+(22,)
+(5,)
+(5,)
+VideoMAEForEpicKitchens(
+  (videomae): VideoMAEModel(
+    (embeddings): VideoMAEEmbeddings(
+      (patch_embeddings): VideoMAEPatchEmbeddings(
+        (projection): Conv3d(3, 768, kernel_size=(2, 16, 16), stride=(2, 16, 16))
+      )
+    )
+    (encoder): VideoMAEEncoder(
+      (layer): ModuleList(
+        (0-11): 12 x VideoMAELayer(
+          (attention): VideoMAEAttention(
+            (attention): VideoMAESelfAttention(
+              (query): Linear(in_features=768, out_features=768, bias=True)
+              (key): Linear(in_features=768, out_features=768, bias=False)
+              (value): Linear(in_features=768, out_features=768, bias=True)
+            )
+            (output): VideoMAESelfOutput(
+              (dense): Linear(in_features=768, out_features=768, bias=True)
+              (dropout): Dropout(p=0.0, inplace=False)
+            )
+          )
+          (intermediate): VideoMAEIntermediate(
+            (dense): Linear(in_features=768, out_features=3072, bias=True)
+            (intermediate_act_fn): GELUActivation()
+          )
+          (output): VideoMAEOutput(
+            (dense): Linear(in_features=3072, out_features=768, bias=True)
+            (dropout): Dropout(p=0.0, inplace=False)
+          )
+          (layernorm_before): LayerNorm((768,), eps=1e-12, elementwise_affine=True, bias=True)
+          (layernorm_after): LayerNorm((768,), eps=1e-12, elementwise_affine=True, bias=True)
+        )
+      )
+    )
+  )
+  (fc_norm): LayerNorm((768,), eps=1e-05, elementwise_affine=True, bias=True)
+  (verb_classifier): Linear(in_features=768, out_features=97, bias=True)
+  (noun_classifier): Linear(in_features=768, out_features=300, bias=True)
+)
+Trainable parameter:  86532493 / 86532493
+Loaded training dataframe successfully
+Loaded validation dataframe successfully
+Loaded test dataframe successfully
+Index(['narration_id', 'participant_id', 'video_id', 'narration_timestamp',
+       'start_timestamp', 'stop_timestamp', 'start_frame', 'stop_frame',
+       'narration', 'verb', 'verb_class', 'noun', 'noun_class', 'all_nouns',
+       'all_noun_classes'],
+      dtype='str')
+266 van 44352 clips ontbreken, worden overgeslagen
+70 van 14507 clips ontbreken, worden overgeslagen
+Nieuw beste model (epoch 0, MT5R 0.098) opgeslagen in /scratch/leuven/394/vsc39405/RD/best_VideoMAE_Anti_Aug_logitAdj.pt
+Epoch 0 | train loss 6.9747 | val loss 9.6672 | verb top1/top5 0.030/0.153 | noun top1/top5 0.012/0.057 | MT5R verb/noun 0.157/0.039 | lr 0.000100
+Nieuw beste model (epoch 1, MT5R 0.117) opgeslagen in /scratch/leuven/394/vsc39405/RD/best_VideoMAE_Anti_Aug_logitAdj.pt
+Epoch 1 | train loss 6.2155 | val loss 9.6298 | verb top1/top5 0.033/0.180 | noun top1/top5 0.015/0.068 | MT5R verb/noun 0.186/0.048 | lr 0.000100
+Nieuw beste model (epoch 2, MT5R 0.118) opgeslagen in /scratch/leuven/394/vsc39405/RD/best_VideoMAE_Anti_Aug_logitAdj.pt
+Epoch 2 | train loss 5.7343 | val loss 9.4735 | verb top1/top5 0.047/0.208 | noun top1/top5 0.022/0.104 | MT5R verb/noun 0.175/0.060 | lr 0.000100
+Epoch 3 | train loss 5.3801 | val loss 9.6539 | verb top1/top5 0.042/0.198 | noun top1/top5 0.022/0.077 | MT5R verb/noun 0.124/0.057 | lr 0.000100
+Epoch 4 | train loss 5.0786 | val loss 9.6594 | verb top1/top5 0.052/0.221 | noun top1/top5 0.027/0.101 | MT5R verb/noun 0.149/0.061 | lr 0.000100
+Epoch 5 | train loss 4.8007 | val loss 9.7697 | verb top1/top5 0.040/0.199 | noun top1/top5 0.025/0.101 | MT5R verb/noun 0.143/0.056 | lr 0.000100
+Epoch 6 | train loss 4.5335 | val loss 9.9933 | verb top1/top5 0.052/0.204 | noun top1/top5 0.029/0.095 | MT5R verb/noun 0.114/0.059 | lr 0.000100
+Epoch 7 | train loss 4.2744 | val loss 9.8759 | verb top1/top5 0.040/0.218 | noun top1/top5 0.027/0.110 | MT5R verb/noun 0.144/0.064 | lr 0.000100
+Epoch 8 | train loss 4.0074 | val loss 9.8028 | verb top1/top5 0.068/0.274 | noun top1/top5 0.034/0.121 | MT5R verb/noun 0.160/0.072 | lr 0.000100
+Epoch 9 | train loss 3.7410 | val loss 9.8006 | verb top1/top5 0.072/0.296 | noun top1/top5 0.030/0.112 | MT5R verb/noun 0.128/0.060 | lr 0.000100
+Train time on cuda: 23824.033 seconds
+Beste epoch: 2 met gemiddelde MT5R 0.118
+51 van 8358 clips ontbreken, worden overgeslagen
+Test loss: 9.6861
+Test verb top-1 accuracy: 6.01%
+Test noun top-1 accuracy: 2.25%
+Test verb top-5 accuracy: 20.65%
+Test noun top-5 accuracy: 9.91%
+Test verb MT5R: 13.18%
+Test noun MT5R: 6.68%

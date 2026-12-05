@@ -1,0 +1,13 @@
+2.14.1+cu126 True
+cuda
+Trainen voor 3 epochs
+Codabench in /scratch/leuven/394/vsc39405/RD/data_anticipation/codatest: 9546 van 9668 clips gevonden
+Codabench in /scratch/leuven/394/vsc39405/RD/data_anticipation: 0 van 9668 clips gevonden
+Train: 387 van 67217 clips ontbreken, worden overgeslagen
+Epoch 0 | train loss 6.8817 (verb 2.6650, noun 4.2167)
+Epoch 1 | train loss 6.1118 (verb 2.4552, noun 3.6566)
+Epoch 2 | train loss 5.6567 (verb 2.3375, noun 3.3192)
+Train time on cuda: 8209.3 seconds
+Model opgeslagen in /scratch/leuven/394/vsc39405/RD/final_VideoMAE_Anti_Aug_logitAdj.pt
+9668 voorspellingen opgeslagen in /scratch/leuven/394/vsc39405/RD/submission_VideoMAE_Anti_Aug_logitAdj.pt
+Codabench-submissie: /scratch/leuven/394/vsc39405/RD/submission_VideoMAE_Anti_Aug_logitAdj.zip

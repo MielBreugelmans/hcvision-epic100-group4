@@ -1,0 +1,20 @@
+{
+  "root": "/scratch/leuven/393/vsc39388/RD",
+  "mode": "split",
+  "task": "anticipation",
+  "script": "anticipation/full_training/VideoMAE_Anti_Aug/VideoMAE_Anti_Aug.py",
+  "run_name": "anti_split_aug_e10",
+  "epochs": 10,
+  "batch_size": 6,
+  "num_workers": 4,
+  "seed": 42,
+  "num_frames": 16,
+  "no_augment": false,
+  "augmentation": "RandomResizedCrop(224, scale=(0.3,1.0)) + RandomHorizontalFlip(0.5)",
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "scheduler": null,
+  "loss": "CE(verb) + CE(noun)",
+  "model_selection": "best val mean MT5R (verb+noun)/2"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": 6.8817,
+    "train_verb_loss": 2.665,
+    "train_noun_loss": 4.2167
+  },
+  {
+    "epoch": 1,
+    "train_loss": 6.1118,
+    "train_verb_loss": 2.4552,
+    "train_noun_loss": 3.6566
+  },
+  {
+    "epoch": 2,
+    "train_loss": 5.6567,
+    "train_verb_loss": 2.3375,
+    "train_noun_loss": 3.3192
+  }
+]

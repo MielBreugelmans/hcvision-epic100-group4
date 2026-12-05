@@ -1,0 +1,23 @@
+{
+  "run_name": "anti_split_aug_logitadj_e10",
+  "mode": "split",
+  "task": "anticipation",
+  "epochs": 10,
+  "seed": 42,
+  "num_workers": 4,
+  "no_augment": false,
+  "augmentation": "RandomResizedCrop(224, scale=(0.3,1.0)) + RandomHorizontalFlip(0.5)",
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "scheduler": null,
+  "loss": "CE(verb + tau*log_prior) + CE(noun + tau*log_prior)",
+  "model_selection": "best val mean MT5R (verb+noun)/2",
+  "num_frames": 16,
+  "batch_size": 6,
+  "data_root": "data_anticipation",
+  "logit_adjustment": true,
+  "tau": 1.0,
+  "script": "Anticipation/Scripts/VideoMAE_Anti_Aug_logitAdj.py",
+  "train_seconds": 23824.033
+}
