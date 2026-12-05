@@ -1,7 +1,7 @@
 # hcvision-epic100-group4
 
 Action Recognition (AR) and Short-Term Action Anticipation (STA) on EPIC-KITCHENS-100, video modality only.
-KU Leuven, R&D Experience: HCVISION 2026–2027, group 4.
+KU Leuven, R&D Experience: [HCVISION 2026–2027](https://onderwijsaanbod.kuleuven.be/syllabi/e/T4EHC2), group 4.
 
 ## Final solution
 
