@@ -170,12 +170,12 @@ python recognition/TSM/train_TSM_vsc.py --mode split --run-name <run> ...
 
 | Experiment (report) | Arguments | Results in `results/recognition/TSM/` |
 |---|---|---|
-| No augmentation, 10 ep. (Table 1) | `--mode split --epochs 10 --no-augment` | `tsm_split_noaug_e10` |
-| Augmentation, 10 ep. (Table 1) | `--mode split --epochs 10` | `tsm_split_aug_e10` |
-| Augmentation, 15 ep. (Table 1) | `--mode split --epochs 15` | `tsm_split_aug_e15` |
+| No augmentation, 10 ep. | `--mode split --epochs 10 --no-augment` | `tsm_split_noaug_e10` |
+| Augmentation, 10 ep. | `--mode split --epochs 10` | `tsm_split_aug_e10` |
+| Augmentation, 15 ep. | `--mode split --epochs 15` | `tsm_split_aug_e15` |
 | Final model (Codabench) | `--mode full --epochs 15` | `tsm_final_full_aug_e15` |
 
-**Preliminary experiments** (Table 8) use `recognition/TSM/Train_TSM.ipynb` on a subset of 2000 segments (`SUBSET_SIZE = 2000`), 2 epochs and a head learning rate of 1e-3. The notebook is set to the baseline row; for the other rows change:
+**Preliminary experiments** use `recognition/TSM/Train_TSM.ipynb` on a subset of 2000 segments (`SUBSET_SIZE = 2000`), 2 epochs and a head learning rate of 1e-3. The notebook is set to the baseline row; for the other rows change:
 
 | Row | Checkpoint (cell *Foundation model*) | `TRAIN_LAYER3_RESNET` | `LR_BACKBONE` | `NOUN_W` | `USE_LABEL_SMOOTHING` |
 |---|---|---|---|---|---|
@@ -197,7 +197,7 @@ For Kinetics, use the commented `PATH_CHECKPOINT` line.
 python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name <run> ...
 ```
 
-**Fine-tuning ablation** (10 epochs, Table *videomae_ablation*)
+**Fine-tuning ablation** (10 epochs)
 
 | Configuration | Arguments | Results in `results/recognition/VideoMAE/` |
 |---|---|---|
@@ -218,7 +218,7 @@ python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name <run> 
 | + Mixup + CutMix | `--epochs 10 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0` | `mae_aug_cosine_ls01_mix` |
 | + Mixup + CutMix, 20 epochs | `--epochs 20 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0` | `mae_aug_cosine_ls01_mix_e20` |
 
-**Final models for Codabench** (Table *codabench*)
+**Final models for Codabench** 
 
 | Configuration | Arguments | Results |
 |---|---|---|
@@ -226,7 +226,7 @@ python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name <run> 
 | Aug. + Cosine + LS 0.1 | `--mode full --epochs 10 --cosine --label-smoothing 0.1` | `mae_final_full_aug_cosine_ls01` |
 | Aug. + Cosine + LS 0.1 + Mixup + CutMix, 20 epochs (**used in the final ensemble**) | `--mode full --epochs 20 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0` | `mae_final_full_aug_cosine_ls01_mix_e20` |
 
-**Frozen backbone** (Table *videomae_frozen_vs_finetune*)
+**Frozen backbone**
 
 This experiment uses `recognition/VideoMAE/VideoMAE_SSv2.ipynb`. The notebook extracts the features of the frozen
 backbone once (cached in `features/`) and then trains only two linear heads on them, `nn.Linear(768, 97)` for verbs and `nn.Linear(768, 300)` for nouns, for 50 epochs. The last part of the notebook retrains the heads on all training data and writes the Codabench submission to `runs/mae_frozen_final_full/`.
