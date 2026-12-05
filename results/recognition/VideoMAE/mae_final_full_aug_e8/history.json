@@ -1,0 +1,58 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": 7.508060993859458,
+    "train_verb_loss": 1.633015393526799,
+    "train_noun_loss": 2.93752279813595,
+    "seconds": 2723.3825368881226
+  },
+  {
+    "epoch": 1,
+    "train_loss": 5.652715898507878,
+    "train_verb_loss": 1.3488950194519365,
+    "train_noun_loss": 2.1519104398255307,
+    "seconds": 2733.9208011627197
+  },
+  {
+    "epoch": 2,
+    "train_loss": 4.870250491855053,
+    "train_verb_loss": 1.227346530559605,
+    "train_noun_loss": 1.821451979721237,
+    "seconds": 2721.2212421894073
+  },
+  {
+    "epoch": 3,
+    "train_loss": 4.336086501687437,
+    "train_verb_loss": 1.1393178257075496,
+    "train_noun_loss": 1.5983843378406652,
+    "seconds": 2753.3976542949677
+  },
+  {
+    "epoch": 4,
+    "train_loss": 3.898356296199554,
+    "train_verb_loss": 1.064278365048067,
+    "train_noun_loss": 1.4170389662512666,
+    "seconds": 2755.483216524124
+  },
+  {
+    "epoch": 5,
+    "train_loss": 3.5436470331775314,
+    "train_verb_loss": 1.0072921926485252,
+    "train_noun_loss": 1.2681774207657521,
+    "seconds": 2746.1803784370422
+  },
+  {
+    "epoch": 6,
+    "train_loss": 3.2143977301494737,
+    "train_verb_loss": 0.9471890487242289,
+    "train_noun_loss": 1.133604341858483,
+    "seconds": 2741.1034939289093
+  },
+  {
+    "epoch": 7,
+    "train_loss": 2.9570268940585174,
+    "train_verb_loss": 0.8974493535689069,
+    "train_noun_loss": 1.0297887706384865,
+    "seconds": 2756.0934689044952
+  }
+]

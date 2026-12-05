@@ -1,0 +1,15 @@
+{
+  "root": "/lustre1/scratch/393/vsc39388/RD",
+  "mode": "split",
+  "run_name": "mae_baseline",
+  "epochs": 10,
+  "batch_size": 6,
+  "num_workers": 4,
+  "seed": 42,
+  "no_augment": true,
+  "lr_backbone": 1e-05,
+  "lr_heads": 0.001,
+  "weight_decay": 0.01,
+  "verb_weight": 1.0,
+  "noun_weight": 2.0
+}

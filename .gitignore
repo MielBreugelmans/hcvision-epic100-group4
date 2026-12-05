@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Data: videos and extracted clips are not distributed (see README)
+data/
+data_anticipation/
+features/
+*.mp4
+
+# Model weights and outputs: downloaded into weights/, produced in runs/
+weights/*
+!weights/.gitkeep
+runs/
+logs/
+*.pt
+*.pth
+*.npz
+*.zip

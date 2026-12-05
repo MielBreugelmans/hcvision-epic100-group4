@@ -1,0 +1,28 @@
+Python:
+Python 3.14.2
+Torch:
+2.14.1+cu126
+CUDA:
+True
+TorchCodec:
+0.17.0+cu126
+Transformers:
+5.22.2
+Device: cuda | AMP: True | mode: split | run dir: /lustre1/scratch/393/vsc39388/RD/runs/mae_full_split_aug_cosine_ls01_ld075
+train: 44352 clips, participants ['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P09', 'P10', 'P12', 'P13', 'P14', 'P16', 'P17', 'P19', 'P23', 'P25', 'P26', 'P27', 'P28', 'P29', 'P31', 'P35']
+val: 14507 clips, participants ['P08', 'P20', 'P22', 'P24', 'P37']
+test: 8358 clips, participants ['P07', 'P11', 'P15', 'P21', 'P30']
+Trainable parameters: 86,532,493 / 86,532,493
+Epoch 0 | lr emb/top/heads 3.17e-07/1.00e-05/1.00e-03 | train loss 10.5772 (verb 2.4977, noun 4.0397) | val loss 8.8385 (verb 1.6747, noun 3.5819) | verb top1/top5 0.569/0.853 | noun top1/top5 0.252/0.505 | action top1 0.177 | new best, saved | 2489s
+Epoch 1 | lr emb/top/heads 3.07e-07/9.70e-06/9.70e-04 | train loss 8.4400 (verb 2.0977, noun 3.1711) | val loss 8.1950 (verb 1.6035, noun 3.2958) | verb top1/top5 0.586/0.864 | noun top1/top5 0.299/0.562 | action top1 0.219 | new best, saved | 2505s
+Epoch 2 | lr emb/top/heads 2.80e-07/8.83e-06/8.83e-04 | train loss 7.5648 (verb 1.9654, noun 2.7997) | val loss 8.0616 (verb 1.5709, noun 3.2454) | verb top1/top5 0.597/0.868 | noun top1/top5 0.314/0.574 | action top1 0.234 | new best, saved | 3447s
+Epoch 3 | lr emb/top/heads 2.38e-07/7.50e-06/7.50e-04 | train loss 7.0429 (verb 1.8854, noun 2.5787) | val loss 7.9469 (verb 1.5207, noun 3.2131) | verb top1/top5 0.610/0.875 | noun top1/top5 0.322/0.584 | action top1 0.246 | new best, saved | 3456s
+Epoch 4 | lr emb/top/heads 1.86e-07/5.87e-06/5.87e-04 | train loss 6.6261 (verb 1.8215, noun 2.4023) | val loss 8.0844 (verb 1.5313, noun 3.2765) | verb top1/top5 0.606/0.871 | noun top1/top5 0.323/0.577 | action top1 0.244 | 3530s
+Epoch 5 | lr emb/top/heads 1.31e-07/4.13e-06/4.13e-04 | train loss 6.2787 (verb 1.7657, noun 2.2565) | val loss 8.0419 (verb 1.5347, noun 3.2536) | verb top1/top5 0.613/0.870 | noun top1/top5 0.329/0.585 | action top1 0.250 | new best, saved | 3317s
+Epoch 6 | lr emb/top/heads 7.92e-08/2.50e-06/2.50e-04 | train loss 6.0119 (verb 1.7170, noun 2.1475) | val loss 8.0468 (verb 1.5332, noun 3.2568) | verb top1/top5 0.613/0.870 | noun top1/top5 0.340/0.591 | action top1 0.260 | new best, saved | 3304s
+Epoch 7 | lr emb/top/heads 3.71e-08/1.17e-06/1.17e-04 | train loss 5.7868 (verb 1.6774, noun 2.0547) | val loss 8.1469 (verb 1.5362, noun 3.3053) | verb top1/top5 0.615/0.868 | noun top1/top5 0.340/0.585 | action top1 0.260 | new best, saved | 3427s
+Epoch 8 | lr emb/top/heads 9.55e-09/3.02e-07/3.02e-05 | train loss 5.6443 (verb 1.6526, noun 1.9958) | val loss 8.1634 (verb 1.5290, noun 3.3172) | verb top1/top5 0.619/0.870 | noun top1/top5 0.341/0.585 | action top1 0.263 | new best, saved | 3410s
+Epoch 9 | lr emb/top/heads 1.77e-16/5.57e-15/5.57e-13 | train loss 5.5559 (verb 1.6361, noun 1.9599) | val loss 8.1801 (verb 1.5331, noun 3.3235) | verb top1/top5 0.616/0.869 | noun top1/top5 0.340/0.584 | action top1 0.262 | 3313s
+Training time: 32199 seconds
+Best epoch: 8 (val action top1 0.263)
+Held-out test participants | verb top1/top5 0.555/0.824 | noun top1/top5 0.332/0.574 | action top1 0.241

@@ -1,0 +1,11 @@
+{
+  "best_epoch": 8,
+  "test_loss": 7.970131722184624,
+  "test_verb_loss": 1.777558311836076,
+  "test_noun_loss": 3.09628670267381,
+  "test_verb_top1": 0.5604211533859775,
+  "test_verb_top5": 0.8324958123953099,
+  "test_noun_top1": 0.3667145250059823,
+  "test_noun_top5": 0.6119885139985642,
+  "test_action_top1": 0.26202440775305097
+}

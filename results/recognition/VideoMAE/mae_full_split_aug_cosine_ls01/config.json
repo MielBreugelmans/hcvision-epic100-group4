@@ -1,0 +1,20 @@
+{
+  "root": "/lustre1/scratch/393/vsc39388/RD",
+  "mode": "split",
+  "run_name": "mae_full_split_aug_cosine_ls01",
+  "epochs": 10,
+  "batch_size": 6,
+  "num_workers": 4,
+  "seed": 42,
+  "no_augment": false,
+  "lr_backbone": 1e-05,
+  "lr_heads": 0.001,
+  "weight_decay": 0.01,
+  "verb_weight": 1.0,
+  "noun_weight": 2.0,
+  "layer_decay": 1.0,
+  "label_smoothing": 0.1,
+  "cosine": true,
+  "warmup_epochs": 1,
+  "min_lr_ratio": 0.0
+}

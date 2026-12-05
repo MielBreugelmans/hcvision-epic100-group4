@@ -1,0 +1,107 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": 10.440748852855036,
+    "train_verb_loss": 2.275512016585524,
+    "train_noun_loss": 4.082618418006176,
+    "seconds": 2251.9576699733734
+  },
+  {
+    "epoch": 1,
+    "train_loss": 9.22140958367096,
+    "train_verb_loss": 2.027406500348028,
+    "train_noun_loss": 3.597001542373526,
+    "seconds": 2441.040384531021
+  },
+  {
+    "epoch": 2,
+    "train_loss": 8.664625258437015,
+    "train_verb_loss": 1.932818402320664,
+    "train_noun_loss": 3.3659034262296976,
+    "seconds": 2470.302456855774
+  },
+  {
+    "epoch": 3,
+    "train_loss": 8.251894182969961,
+    "train_verb_loss": 1.860661547505384,
+    "train_noun_loss": 3.1956163188345186,
+    "seconds": 2519.4194943904877
+  },
+  {
+    "epoch": 4,
+    "train_loss": 7.9357706503715795,
+    "train_verb_loss": 1.8097940527492031,
+    "train_noun_loss": 3.0629882975342686,
+    "seconds": 2527.997144460678
+  },
+  {
+    "epoch": 5,
+    "train_loss": 7.661046485969549,
+    "train_verb_loss": 1.7614571618166928,
+    "train_noun_loss": 2.949794662639514,
+    "seconds": 2517.933285713196
+  },
+  {
+    "epoch": 6,
+    "train_loss": 7.43644296613429,
+    "train_verb_loss": 1.7222109654056255,
+    "train_noun_loss": 2.8571160005381353,
+    "seconds": 2443.5403501987457
+  },
+  {
+    "epoch": 7,
+    "train_loss": 7.2500282436330385,
+    "train_verb_loss": 1.6925208104040377,
+    "train_noun_loss": 2.7787537163351743,
+    "seconds": 2458.1654381752014
+  },
+  {
+    "epoch": 8,
+    "train_loss": 7.052208353589664,
+    "train_verb_loss": 1.6570939296826013,
+    "train_noun_loss": 2.6975572120359987,
+    "seconds": 2477.1897673606873
+  },
+  {
+    "epoch": 9,
+    "train_loss": 6.890953484482765,
+    "train_verb_loss": 1.6246668386103231,
+    "train_noun_loss": 2.633143322050358,
+    "seconds": 2534.015268087387
+  },
+  {
+    "epoch": 10,
+    "train_loss": 6.753780657887159,
+    "train_verb_loss": 1.6041227028888723,
+    "train_noun_loss": 2.574828977761621,
+    "seconds": 2478.992918729782
+  },
+  {
+    "epoch": 11,
+    "train_loss": 6.6080854057916305,
+    "train_verb_loss": 1.581261515810682,
+    "train_noun_loss": 2.5134119451997474,
+    "seconds": 2508.3630883693695
+  },
+  {
+    "epoch": 12,
+    "train_loss": 6.482582955741573,
+    "train_verb_loss": 1.5558216035404189,
+    "train_noun_loss": 2.4633806765763184,
+    "seconds": 2467.2901825904846
+  },
+  {
+    "epoch": 13,
+    "train_loss": 6.389810499628586,
+    "train_verb_loss": 1.5381567306930857,
+    "train_noun_loss": 2.4258268838168764,
+    "seconds": 2235.4172139167786
+  },
+  {
+    "epoch": 14,
+    "train_loss": 6.2711543989548275,
+    "train_verb_loss": 1.5162216054759547,
+    "train_noun_loss": 2.377466396484053,
+    "seconds": 2194.3852393627167
+  }
+]
