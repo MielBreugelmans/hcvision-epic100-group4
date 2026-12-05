@@ -116,19 +116,7 @@ test set, and downscale them. The provided videos have the following properties:
 | Colour space | ITU-R BT.709                                                           |
 | Audio        | AAC stereo, 48 kHz (not used: our models are video-only)               |
 
-The following loop converts all videos (in any folder structure below `SRC`) and writes them in the layout the
-clip extraction expects. Videos that are already converted are skipped, so it can be restarted:
-
-```bash
-SRC=/path/to/original-videos
-DST=/path/to/EPIC-KITCHENS
-find "$SRC" -type f -iname 'P*_*.mp4' | sort | while read -r f; do
-  name=$(basename "$f"); participant=${name%%_*}; out="$DST/$participant/$name"
-  [ -f "$out" ] && continue
-  mkdir -p "$DST/$participant"
-  ffmpeg -nostdin -loglevel error -i "$f" -vf scale=640:360 -c:v libx264 -crf 23 -c:a copy "$out.tmp.MP4" && mv "$out.tmp.MP4" "$out"
-done
-```
+Expected layout:
 
 ```
 EPIC-KITCHENS/
@@ -139,9 +127,6 @@ EPIC-KITCHENS/
   P02/
     ...
 ```
-
-This approximates the organizers' conversion (same resolution, codec and frame rate; we do not know their exact
-encoder settings), so the pixels and therefore the results can differ slightly.
 
 ### 2.3 Clip extraction
 
