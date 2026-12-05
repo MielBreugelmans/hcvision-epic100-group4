@@ -5,7 +5,7 @@ KU Leuven, R&D Experience: HCVISION 2026–2027, group 4.
 
 ## Final solution
 Download the checkpoints from the [v1.0 release](https://github.com/MielBreugelmans/hcvision-epic100-group4/releases/tag/v1.0)
-into `weights/recognition/`:
+and put into `weights/recognition/`:
 
 | Task | Model |
 |---|---|
