@@ -1,0 +1,50 @@
+[
+  {
+    "epoch": 0,
+    "train_loss": 6.7766,
+    "train_verb_loss": 2.6244,
+    "train_noun_loss": 4.1522
+  },
+  {
+    "epoch": 1,
+    "train_loss": 5.9721,
+    "train_verb_loss": 2.4056,
+    "train_noun_loss": 3.5666
+  },
+  {
+    "epoch": 2,
+    "train_loss": 5.5447,
+    "train_verb_loss": 2.2939,
+    "train_noun_loss": 3.2508
+  },
+  {
+    "epoch": 3,
+    "train_loss": 5.2272,
+    "train_verb_loss": 2.203,
+    "train_noun_loss": 3.0241
+  },
+  {
+    "epoch": 4,
+    "train_loss": 4.9562,
+    "train_verb_loss": 2.1231,
+    "train_noun_loss": 2.8332
+  },
+  {
+    "epoch": 5,
+    "train_loss": 4.7135,
+    "train_verb_loss": 2.0484,
+    "train_noun_loss": 2.6651
+  },
+  {
+    "epoch": 6,
+    "train_loss": 4.4935,
+    "train_verb_loss": 1.9768,
+    "train_noun_loss": 2.5167
+  },
+  {
+    "epoch": 7,
+    "train_loss": 4.2758,
+    "train_verb_loss": 1.9048,
+    "train_noun_loss": 2.371
+  }
+]
