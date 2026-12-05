@@ -68,20 +68,46 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 ```
 ## 2. Data
 
-TODO: where to get the 640x360 videos, how to run the clip extraction, expected folder layout.
+### 2.1 Videos
 
-Our split of the training participants (22 train / 5 val / 5 test, seed 42) is in
-`data_prep/{train,val,test}_split.csv`. The official test labels are not used anywhere.
+We used the EPIC-KITCHENS-100 videos downscaled to 640x360, which the course organizers provided internally;
+this version is not publicly available. To rebuild it, download the original videos with the official
+download scripts (https://github.com/epic-kitchens/epic-kitchens-download-scripts) and downscale them.
+The provided videos have the following properties (example: `P01_01.MP4`):
 
-## 3. Model weights
+| Property     | Value                                                        |
+| ------------ | ------------------------------------------------------------ |
+| Resolution   | 640 x 360 (16:9)                                             |
+| Video codec  | H.264, ~743 kbit/s                                           |
+| Frame rate   | unchanged from the original (59.94 fps for `P01_01`)         |
+| Colour space | ITU-R BT.709                                                 |
+| Audio        | AAC stereo, 48 kHz, 128 kbit/s (not used: our models are video-only) |
 
-TODO: download links (split checkpoints for the report numbers, final checkpoints for the Codabench submission).
+The following command produces videos with these properties:
 
-## 4. Evaluation
+```bash
+ffmpeg -i P01_01.MP4 -vf scale=640:360 -c:v libx264 -b:v 743k -c:a copy P01/P01_01.MP4
+```
+
+Expected layout:
+
+```
+EPIC-KITCHENS/
+  P01/
+    P01_01.MP4
+    P01_02.MP4
+    ...
+  P02/
+    ...
+```
+
+After that the clips can be extracted for recognition and anticipation with `Data_loading_prep.ipynb` and `Data_loading_prep_anticipation.ipynb` respectively.  Our split of the training participants (22 train / 5 val / 5 test, seed 42) is in `data_prep/{train,val,test}_split.csv`. The official test labels are not used anywhere.
+
+## 3. Evaluation
 
 TODO: `evaluate.py`.
 
-## 5. Reproducing the experiments
+## 4. Reproducing the experiments
 
 TODO: one row per experiment in the report → command → folder in `results/`.
 
