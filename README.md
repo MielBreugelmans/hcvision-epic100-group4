@@ -8,10 +8,13 @@ KU Leuven, [R&D Experience: HCVISION 2026–2027](https://onderwijsaanbod.kuleuv
 | Task | Model | Checkpoints ([v1.0 release](https://github.com/MielBreugelmans/hcvision-epic100-group4/releases/tag/v1.0)) |
 |---|---|---|
 | AR | Late-fusion ensemble of TSM (ResNet-50, SSv2) and VideoMAE-B (SSv2), fully fine-tuned; verb and noun probabilities are averaged with weights 0.80 / 0.75 for VideoMAE | `tsm_final.pt`, `videomae_final.pt` |
-| STA | VideoMAE-B (SSv2), fully fine-tuned on the observed segment before the 1 s anticipation gap | TODO |
+| STA | VideoMAE-B (SSv2), fully fine-tuned on the 6 s observed before the 1 s anticipation gap, split into 3 windows of 2 s whose features are combined by a GRU (multi-window) | `final_VideoMAE_Anti_Aug_tempCont.pt` |
 
-Download the checkpoints into `weights/recognition/`. Both AR checkpoints were trained on all training data
-(`--mode full`); see section 3 for how they were made.
+Download the AR checkpoints into `weights/recognition/` and the STA checkpoints into `weights/anticipation/`, in a
+subfolder with the same name as the script that made them (e.g.
+`weights/anticipation/full_training/VideoMAE_Anti_Aug_tempCont_FULL/final_VideoMAE_Anti_Aug_tempCont.pt`).
+All final checkpoints were trained on all training data; see section 3 for how they were made. The release also
+contains the `best_*.pt` checkpoints of the STA runs Aug. + LA, Aug. + MW and Aug. + MW + LA on our split (section 3.2).
 
 ## Repository layout
 
@@ -137,6 +140,7 @@ The models do not read the full videos but short clips, one per annotated segmen
 |---|---|---|---|
 | `Data_loading_prep.ipynb` | AR | 16 | uniformly between the start and stop time of the segment |
 | `Data_loading_prep_anticipation.ipynb` | STA | 48 | uniformly over the 6 s that end 1 s before the action starts (shorter at the start of a video) |
+| `Data_loading_prep_anticipation.ipynb` with `NUM_FRAMES = 16`, `observation_time = 2` and `output_dir = REPO_ROOT / "data_anticipation"` | STA, single-window models (No aug., Aug., Aug. + LA) | 16 | uniformly over the 2 s that end 1 s before the action starts |
 
 For STA no frame from the 1 s anticipation gap or from the action itself is used. Actions that start within the
 first second of a video get no clip. Clips are extracted in parallel with `dask`. Clips that already exist are
@@ -147,6 +151,7 @@ data/<participant_id>/<video_id>/<narration_id>.mp4                       AR, tr
 data/codatest/<participant_id>/<video_id>/<narration_id>.mp4              AR, Codabench test set
 data_anticipation_long/<participant_id>/<video_id>/<narration_id>.mp4     STA
 data_anticipation_long/codatest/...                                       STA, Codabench test set
+data_anticipation/...                                                     STA 16-frame clips (single-window models), same layout
 ```
 
 The training scripts read the annotation csv's and `data/` from `--root`, which defaults to the repository root.
@@ -244,7 +249,54 @@ It expects the checkpoints and submissions of these four runs in `results/recogn
 
 ### 3.2 Short-term action anticipation
 
-TODO
+All STA models are VideoMAE-B (SSv2) with a verb and a noun head, fully fine-tuned with AdamW (lr 1e-4, weight
+decay 0.01), batch size 6 (for the multi-window models 2 clips with 3 gradient-accumulation steps), without a
+learning-rate scheduler. Each experiment has its own script and SLURM job
+script in `anticipation/`:
+
+- `anticipation/testing/<experiment>/`: trains on our train participants for 10 epochs (30 for Extra aug.), keeps
+  the epoch with the best mean top-5 recall (MT5R, average of verb and noun) on val and scores it on our test participants. Writes
+  `best_<experiment>.pt`, `history_<experiment>.pt` and `test_<experiment>.pt`.
+- `anticipation/full_training/<experiment>/`: trains on all training data for a fixed number of epochs (environment
+  variable `EPOCHS` in the `_FULL` scripts) and writes `final_<experiment>.pt` and the Codabench submission. The
+  `_FULL` scripts also write the zip for Codabench; set `AR_SUBMISSION` to the AR `submission.pt` to include it.
+
+The scripts do not take command-line arguments: set `ROOT_PATH` at the top of the script to the folder that holds the
+annotation csv's and the clips (all outputs are written there too) and run `python <script>.py`, or submit the
+`.slurm` file. The `_FULL` scripts read the number of epochs from the environment variable `EPOCHS` (default 10),
+so pass it when you start them, e.g.
+
+```bash
+sbatch --export=ALL,EPOCHS=8 VideoMAE_Anti_Aug_tempCont_FULL.slurm   # on the VSC
+EPOCHS=8 python VideoMAE_Anti_Aug_tempCont_FULL.py                    # locally
+```
+
+The single-window models read 16-frame clips from `<ROOT_PATH>/data_anticipation/`; the multi-window (MW) models read
+the 48-frame clips from `<ROOT_PATH>/data_anticipation_long/` (section 2.3) and feed them as 3 windows of 16 frames.
+
+| Experiment (report) | Script | Results in `results/anticipation/VideoMAE/` |
+|---|---|---|
+| No aug. | `full_training/VideoMAE_Anti_NoAug` (split part of the script) | `anti_split_noaug_e10` |
+| Aug. | `full_training/VideoMAE_Anti_Aug` (split part of the script) | `anti_split_aug_e10` |
+| Aug. + LA (logit adjustment, τ = 1) | `testing/VideoMAE_Anti_Aug_logitAdj` | `anti_split_aug_logitadj_e10` |
+| Aug. + MW (3 × 2 s windows + GRU) | `testing/VideoMAE_Anti_Aug_tempCont` | `anti_split_aug_tempcont_e10` |
+| Aug. + MW + LA | `testing/VideoMAE_Anti_Aug_tempCont_logitAdj` | `anti_split_aug_tempcont_logitadj_e10` |
+| Extra aug. (Mixup + CutMix + LS 0.1) + MW, 30 epochs | `testing/VideoMAE_Anti_ExtraAug_tempCont` | `anti_split_extraaug_tempcont_e30` |
+
+In `VideoMAE_Anti_NoAug.py` and `VideoMAE_Anti_Aug.py` the split run is the commented-out part of the script;
+uncomment it to reproduce these two rows. For No aug. only this split run was used: the full-training part of
+`VideoMAE_Anti_NoAug.py` was not used for any result (it reads the AR clips in `data/` and saves no `final_*.pt`).
+`results/anticipation/VideoMAE/test_comparison.csv` and `val_mt5r_comparison.csv` collect the test metrics and the val MT5R per epoch of all runs. The `config.json`,
+`history.json` and `test_metrics.json` in `results/anticipation/` were made from the `history_*.pt` and `test_*.pt`
+files and, where available, the SLURM logs (`.out`, copied next to them) of each run.
+
+**Final models for Codabench**
+
+| Configuration | Script | Results |
+|---|---|---|
+| Aug. + LA, 3 epochs | `full_training/VideoMAE_Anti_Aug_logitAdj_FULL` (`EPOCHS=3`) | `anti_final_full_aug_logitadj_e3` |
+| Aug. + MW, 8 epochs (**final STA model**) | `full_training/VideoMAE_Anti_Aug_tempCont_FULL` (`EPOCHS=8`) | `anti_final_full_aug_tempcont_e8` |
+| Extra aug. (Mixup + CutMix + LS 0.1) + MW, `<n>` epochs | `full_training/VideoMAE_Anti_ExtraAug_tempCont_FULL` (`EPOCHS=<n>`) | `anti_final_full_extraaug_tempcont_e<n>` |
 
 
 
