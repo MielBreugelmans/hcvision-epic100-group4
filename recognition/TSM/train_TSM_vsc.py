@@ -1,4 +1,4 @@
-"""Train the TSM model on EPIC-KITCHENS-100 action recognition (script version of Train_TSM.ipynb).
+"""Train the TSM model on EPIC-KITCHENS-100 action recognition (script version of Train_TSM.ipynb. Python argumentization made with the help of Claude Opus 5.5).
 
 Annotations and clips are read from --root, which defaults to the repository root; on a cluster, point it
 to a copy on a scratch disk. Expected layout under the root:

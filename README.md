@@ -253,5 +253,4 @@ TODO
 - TSM: Lin et al., *TSM: Temporal Shift Module for Efficient Video Understanding*, ICCV 2019 —
   code in `recognition/TSM/TCM/` from https://github.com/mit-han-lab/temporal-shift-module.
 - VideoMAE: Tong et al., NeurIPS 2022 — checkpoint `MCG-NJU/videomae-base-finetuned-ssv2` from Hugging Face.
-- Generative AI (GitHub Copilot, Claude Opus 5.5) was used for parts of the code; where this is the case, it is
-  marked with a comment in the code.
+- Generative AI (GitHub Copilot, Claude Opus 5.5) was used for parts of the code; where this is the case, it is marked with a comment in the code.

@@ -1,5 +1,5 @@
 """Train VideoMAE (SSv2) on EPIC-KITCHENS-100 action recognition (script version of VideoMAE_SSv2.ipynb
-and VideoMAE_FULL_SSv2.ipynb, set up like train_TSM_vsc.py).
+and VideoMAE_FULL_SSv2.ipynb, set up like train_TSM_vsc.py). Python argumentization made with the help of Claude Opus 5.5
 
 Annotations and clips are read from --root, which defaults to the repository root; on a cluster, point it
 to a copy on a scratch disk. Expected layout under the root:
