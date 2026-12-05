@@ -25,8 +25,47 @@ weights/         downloaded checkpoints from release and put in here
 
 ## 1. Installation
 
-TODO
+Our repository contains both notebooks and Python scripts. The compute-intensive experiments were run on our
+institute's supercomputer (VSC, NVIDIA V100) through SLURM. The less demanding experiments, the preliminary TSM
+ablation on 2000 samples and the VideoMAE frozen-backbone experiments, were run locally on an Apple silicon
+M5 Pro with 24 GB of unified memory.
 
+To set up the Python environment on a UNIX-based system (Linux or macOS):
+
+**1. Install FFmpeg** (needed by `torchcodec` to decode the videos)
+
+```bash
+sudo apt install ffmpeg          # Linux (Debian/Ubuntu)
+brew install ffmpeg              # macOS
+# VSC (in slurm file): module load FFmpeg/4.3.2-GCCcore-10.3.0
+```
+
+**2. Create and activate an environment with Python 3.14**
+
+```bash
+conda create -n hcvision python=3.14 -y
+conda activate hcvision
+```
+
+**3. Install PyTorch, then the other packages**
+
+```bash
+pip install --upgrade pip
+
+# Linux with an NVIDIA GPU (CUDA 12.6; for other versions see https://pytorch.org/get-started/locally/)
+pip install torch==2.14.1 torchvision==0.29.1 torchcodec==0.17.0 --index-url https://download.pytorch.org/whl/cu126
+
+# macOS (Apple silicon, uses the MPS backend)
+pip install torch==2.14.1 torchvision==0.29.1 torchcodec==0.17.0
+
+pip install -r requirements.txt
+```
+
+**4. Check the installation**
+
+```bash
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.backends.mps.is_available())"
+```
 ## 2. Data
 
 TODO: where to get the 640x360 videos, how to run the clip extraction, expected folder layout.
