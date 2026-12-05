@@ -175,7 +175,7 @@ python recognition/TSM/train_TSM_vsc.py --mode split --run-name <run> ...
 | Augmentation, 15 ep. | `--mode split --epochs 15` | `tsm_split_aug_e15` |
 | Final model (Codabench) | `--mode full --epochs 15` | `tsm_final_full_aug_e15` |
 
-**Preliminary experiments** use `recognition/TSM/Train_TSM.ipynb` on a subset of 2000 segments (`SUBSET_SIZE = 2000`), 2 epochs and a head learning rate of 1e-3. The notebook is set to the baseline row; for the other rows change:
+**Preliminary experiments** use `recognition/TSM/Train_TSM.ipynb` on a subset of 2000 segments (`SUBSET_SIZE = 2000`), 2 epochs, batch size 6, no augmentation, AdamW (weight decay 0.01) with a head learning rate of 1e-3, verb weight 1 and gradient clipping at 1.0. The notebook is set to the baseline row; for the other rows change:
 
 | Row | Checkpoint (cell *Foundation model*) | `TRAIN_LAYER3_RESNET` | `LR_BACKBONE` | `NOUN_W` | `USE_LABEL_SMOOTHING` |
 |---|---|---|---|---|---|
