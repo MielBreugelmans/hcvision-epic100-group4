@@ -276,17 +276,13 @@ dropout 0.5.
    reports the single models and the ensembles on test (`test_comparison.csv`);
 3. fuses the codatest logits in the `submission.pt` of the two final (full-mode) runs into the final submission.
 
-It expects the checkpoints and submissions of these four runs in `results/recognition/` (the paths are set in the
-first code cell). Our outputs are in `results/recognition/ensemble/ens_mae_cosine_ls01_mix_e20_tsm_e15_wv0.80_wn0.75/`.
+It expects the checkpoints and submissions of these four runs in `results/recognition/` (the paths are set in the first code cell). Our outputs are in`results/recognition/ensemble/ens_mae_cosine_ls01_mix_e20_tsm_e15_wv0.80_wn0.75/`.
 
 ### 3.2 Short-term action anticipation
 
 TODO
 
-## 4. Evaluating the final model
 
-TODO: load `weights/recognition/tsm_final.pt` and `weights/recognition/videomae_final.pt`, run them over the
-codatest clips and fuse their outputs with the weights above.
 
 ## Acknowledgements
 
