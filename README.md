@@ -101,20 +101,13 @@ EPIC-KITCHENS/
     ...
 ```
 
-After that the clips can be extracted for recognition and anticipation.
+After that the clips can be extracted for recognition and anticipation with `Data_loading_prep.ipynb` and `Data_loading_prep_anticipation.ipynb` respectively.  Our split of the training participants (22 train / 5 val / 5 test, seed 42) is in `data_prep/{train,val,test}_split.csv`. The official test labels are not used anywhere.
 
-Our split of the training participants (22 train / 5 val / 5 test, seed 42) is in
-`data_prep/{train,val,test}_split.csv`. The official test labels are not used anywhere.
-
-## 3. Model weights
-
-TODO: download links (split checkpoints for the report numbers, final checkpoints for the Codabench submission).
-
-## 4. Evaluation
+## 3. Evaluation
 
 TODO: `evaluate.py`.
 
-## 5. Reproducing the experiments
+## 4. Reproducing the experiments
 
 TODO: one row per experiment in the report → command → folder in `results/`.
 
