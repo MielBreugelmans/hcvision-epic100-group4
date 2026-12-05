@@ -1,9 +1,8 @@
 """Train VideoMAE (SSv2) on EPIC-KITCHENS-100 action recognition (script version of VideoMAE_SSv2.ipynb
 and VideoMAE_FULL_SSv2.ipynb, set up like train_TSM_vsc.py).
 
-All paths are built from --root, which defaults to the project folder (the parent of the VideoMAE/
-folder this script is in), so the same file runs unchanged on a laptop and on the VSC. Expected
-layout under the root:
+Annotations and clips are read from --root, which defaults to the repository root; on a cluster, point it
+to a copy on a scratch disk. Expected layout under the root:
 
     EPIC_100_train.csv, EPIC_100_test.csv
     data/<participant>/<video>/<narration_id>.mp4           training clips (16 frames each)
@@ -22,20 +21,21 @@ The whole backbone is fine-tuned, as in VideoMAE_FULL_SSv2.
 
 Everything a run produces goes to <root>/runs/<run-name>/.
 
-Examples (run from the VideoMAE/ folder)
-    python train_VideoMAE_vsc.py --mode split --run-name mae_aug --epochs 10
-    python train_VideoMAE_vsc.py --mode split --run-name mae_baseline --epochs 10 --no-augment
-    python train_VideoMAE_vsc.py --mode full  --run-name mae_final --epochs 8
-    python train_VideoMAE_vsc.py --mode split --run-name mae_aug_cosine --epochs 10 --cosine --warmup-epochs 1
-    python train_VideoMAE_vsc.py --mode split --run-name mae_aug_ls01 --epochs 10 --label-smoothing 0.1
-    python train_VideoMAE_vsc.py --mode split --run-name mae_aug_ld075 --epochs 10 --layer-decay 0.75
-    python train_VideoMAE_vsc.py --mode split --run-name mae_aug_cosine_ls01_mix --epochs 10 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0
+Examples (from the repository root)
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_aug --epochs 10
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_baseline --epochs 10 --no-augment
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode full  --run-name mae_final --epochs 8
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_aug_cosine --epochs 10 --cosine --warmup-epochs 1
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_aug_ls01 --epochs 10 --label-smoothing 0.1
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_aug_ld075 --epochs 10 --layer-decay 0.75
+    python recognition/VideoMAE/train_VideoMAE_vsc.py --mode split --run-name mae_aug_cosine_ls01_mix --epochs 10 --cosine --label-smoothing 0.1 --mixup 0.8 --cutmix 1.0
 """
 
 import argparse
 import json
 import time
 from contextlib import nullcontext
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +48,10 @@ from torchvision.transforms import v2
 from tqdm import tqdm
 from transformers import VideoMAEForVideoClassification
 
+# The repository root (two folders up) holds epic_dataset.py, the annotation csv's and data/.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+
 from epic_dataset import EpicKitchensDataset
 
 NUM_VERBS = 97
@@ -58,8 +62,8 @@ MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
-                        help="project root; default: the parent of the folder this script is in")
+    parser.add_argument("--root", type=Path, default=REPO_ROOT,
+                        help="folder with the annotation csv's, data/ and runs/; default: the repository root")
     parser.add_argument("--mode", choices=["split", "full"], default="split")
     parser.add_argument("--run-name", required=True, help="outputs go to <root>/runs/<run-name>/")
     parser.add_argument("--epochs", type=int, default=10)

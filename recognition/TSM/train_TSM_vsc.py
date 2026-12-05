@@ -1,12 +1,14 @@
 """Train the TSM model on EPIC-KITCHENS-100 action recognition (script version of Train_TSM.ipynb).
 
-All paths are built from --root, which defaults to the folder this script is in, so the same
-file runs unchanged on a laptop and on the VSC. Expected layout under the root:
+Annotations and clips are read from --root, which defaults to the repository root; on a cluster, point it
+to a copy on a scratch disk. Expected layout under the root:
 
     EPIC_100_train.csv, EPIC_100_test.csv
     data/<participant>/<video>/<narration_id>.mp4           training clips
     data/codatest/<participant>/<video>/<narration_id>.mp4  hidden-test clips
-    TCM/TSM_somethingv2_RGB_resnet50_shift8_blockres_avg_segment16_e45.pth
+
+The pre-trained TSM checkpoint is read from TCM/ next to this script:
+    recognition/TSM/TCM/TSM_somethingv2_RGB_resnet50_shift8_blockres_avg_segment16_e45.pth
 
 Two modes:
     --mode split   train on the train participants, validate every epoch, keep the best epoch
@@ -16,16 +18,17 @@ Two modes:
 
 Everything a run produces goes to <root>/runs/<run-name>/.
 
-Examples
-    python train_TSM_vsc.py --mode split --run-name aug --epochs 10
-    python train_TSM_vsc.py --mode split --run-name baseline --epochs 10 --no-augment
-    python train_TSM_vsc.py --mode full  --run-name final --epochs 8
-    python train_TSM_vsc.py --mode split --run-name smoke --epochs 1 --subset 24   # quick local check
+Examples (from the repository root)
+    python recognition/TSM/train_TSM_vsc.py --mode split --run-name aug --epochs 10
+    python recognition/TSM/train_TSM_vsc.py --mode split --run-name baseline --epochs 10 --no-augment
+    python recognition/TSM/train_TSM_vsc.py --mode full  --run-name final --epochs 8
+    python recognition/TSM/train_TSM_vsc.py --mode split --run-name smoke --epochs 1 --subset 24   # quick local check
 """
 
 import argparse
 import json
 import time
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -36,6 +39,10 @@ from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 from torch.utils.data import DataLoader
 from torchvision import transforms
 from tqdm import tqdm
+
+# The repository root (two folders up) holds epic_dataset.py, the annotation csv's and data/.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
 
 from epic_dataset import EpicKitchensDataset
 from TCM.ops.models import TSN
@@ -57,8 +64,8 @@ def progress(loader, desc):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent,
-                        help="project root; default: the folder of this script")
+    parser.add_argument("--root", type=Path, default=REPO_ROOT,
+                        help="folder with the annotation csv's, data/ and runs/; default: the repository root")
     parser.add_argument("--mode", choices=["split", "full"], default="split")
     parser.add_argument("--run-name", required=True, help="outputs go to <root>/runs/<run-name>/")
     parser.add_argument("--epochs", type=int, default=10)
@@ -150,7 +157,8 @@ def build_model(root, train_layer3, device):
         causality=False,
     )
     checkpoint = torch.load(
-        root / "TCM" / "TSM_somethingv2_RGB_resnet50_shift8_blockres_avg_segment16_e45.pth", map_location="cpu")
+        Path(__file__).resolve().parent / "TCM" / "TSM_somethingv2_RGB_resnet50_shift8_blockres_avg_segment16_e45.pth",
+        map_location="cpu")
     # The checkpoint was saved from DataParallel, hence the "module." prefix.
     backbone.load_state_dict({k.replace("module.", ""): v for k, v in checkpoint["state_dict"].items()})
     backbone.new_fc = nn.Identity()
