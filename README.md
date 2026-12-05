@@ -177,17 +177,16 @@ python recognition/TSM/train_TSM_vsc.py --mode split --run-name <run> ...
 
 **Preliminary experiments** use `recognition/TSM/Train_TSM.ipynb` on a subset of 2000 segments (`SUBSET_SIZE = 2000`), 2 epochs, batch size 6, no augmentation, AdamW (weight decay 0.01) with a head learning rate of 1e-3, verb weight 1 and gradient clipping at 1.0. The notebook is set to the baseline row; for the other rows change:
 
-| Row | Checkpoint (cell *Foundation model*) | `TRAIN_LAYER3_RESNET` | `LR_BACKBONE` | `NOUN_W` | `USE_LABEL_SMOOTHING` |
-|---|---|---|---|---|---|
-| SSv2, layer4 + heads (baseline) | SSv2 | `False` | `1e-5` | `2.0` | `False` |
-| SSv2, layer3 + layer4 + heads | SSv2 | `True` | `1e-5` | `2.0` | `False` |
-| Kinetics, layer4 + heads | Kinetics | `False` | `1e-5` | `2.0` | `False` |
-| Kinetics, layer3 + layer4 + heads | Kinetics | `True` | `1e-5` | `2.0` | `False` |
-| Noun weight 1 | SSv2 | `False` | `1e-5` | `1.0` | `False` |
-| Noun weight 3 | SSv2 | `False` | `1e-5` | `3.0` | `False` |
-| SSv2 + LS | SSv2 | `False` | `1e-5` | `2.0` | `True` |
-| Backbone LR 3e-5, noun weight 1 | SSv2 | `False` | `3e-5` | `1.0` | `False` |
-| Backbone LR 3e-5, noun weight 2 | SSv2 | `False` | `3e-5` | `2.0` | `False` |
+| Row | Checkpoint (cell *Foundation model*) | `TRAIN_LAYER3_RESNET` | `LR_BACKBONE` | `NOUN_W` |
+|---|---|---|---|---|
+| SSv2, layer4 + heads (baseline) | SSv2 | `False` | `1e-5` | `2.0` |
+| SSv2, layer3 + layer4 + heads | SSv2 | `True` | `1e-5` | `2.0` |
+| Kinetics, layer4 + heads | Kinetics | `False` | `1e-5` | `2.0` |
+| Kinetics, layer3 + layer4 + heads | Kinetics | `True` | `1e-5` | `2.0` |
+| Noun weight 1 | SSv2 | `False` | `1e-5` | `1.0` |
+| Noun weight 3 | SSv2 | `False` | `1e-5` | `3.0` |
+| Backbone LR 3e-5, noun weight 1 | SSv2 | `False` | `3e-5` | `1.0` |
+| Backbone LR 3e-5, noun weight 2 | SSv2 | `False` | `3e-5` | `2.0` |
 
 For Kinetics, use the commented `PATH_CHECKPOINT` line.
 
