@@ -14,7 +14,8 @@ Download the AR checkpoints into `weights/recognition/` and the STA checkpoints 
 subfolder with the same name as the script that made them (e.g.
 `weights/anticipation/full_training/VideoMAE_Anti_Aug_tempCont_FULL/final_VideoMAE_Anti_Aug_tempCont.pt`).
 All final checkpoints were trained on all training data; see section 3 for how they were made. The release also
-contains the `best_*.pt` checkpoints of the STA runs Aug. + LA, Aug. + MW and Aug. + MW + LA on our split (section 3.2).
+contains the `best_*.pt` checkpoints of the STA runs Aug. + LA, Aug. + MW, Aug. + MW + LA and Extra aug. + MW on our
+split (section 3.2).
 
 ## Repository layout
 
@@ -281,14 +282,19 @@ the 48-frame clips from `<ROOT_PATH>/data_anticipation_long/` (section 2.3) and 
 | Aug. + LA (logit adjustment, τ = 1) | `testing/VideoMAE_Anti_Aug_logitAdj` | `anti_split_aug_logitadj_e10` |
 | Aug. + MW (3 × 2 s windows + GRU) | `testing/VideoMAE_Anti_Aug_tempCont` | `anti_split_aug_tempcont_e10` |
 | Aug. + MW + LA | `testing/VideoMAE_Anti_Aug_tempCont_logitAdj` | `anti_split_aug_tempcont_logitadj_e10` |
-| Extra aug. (Mixup + CutMix + LS 0.1) + MW, 30 epochs | `testing/VideoMAE_Anti_ExtraAug_tempCont` | `anti_split_extraaug_tempcont_e30` |
+| Extra aug. (Mixup + CutMix + LS 0.1) + MW, 30 epochs planned, 28 completed | `testing/VideoMAE_Anti_ExtraAug_tempCont` | `anti_split_extraaug_tempcont_e30` |
 
 In `VideoMAE_Anti_NoAug.py` and `VideoMAE_Anti_Aug.py` the split run is the commented-out part of the script;
 uncomment it to reproduce these two rows. For No aug. only this split run was used: the full-training part of
 `VideoMAE_Anti_NoAug.py` was not used for any result (it reads the AR clips in `data/` and saves no `final_*.pt`).
-`results/anticipation/VideoMAE/test_comparison.csv` and `val_mt5r_comparison.csv` collect the test metrics and the val MT5R per epoch of all runs. The `config.json`,
-`history.json` and `test_metrics.json` in `results/anticipation/` were made from the `history_*.pt` and `test_*.pt`
-files and, where available, the SLURM logs (`.out`, copied next to them) of each run.
+The Extra aug. + MW run stopped during its 29th epoch because of an input/output error of the cluster's scratch disk
+while reading a clip. The best checkpoint up to then (epoch 18, counted from 0; val MT5R 9.9 %) is kept in the
+release, but this run has no test evaluation and its results come from the SLURM log only. Because its val MT5R
+stays below that of Aug. + MW (12.5 %), it was not trained on all data for Codabench.
+
+`results/anticipation/VideoMAE/test_comparison.csv` and `val_mt5r_comparison.csv` collect the test metrics and the
+val MT5R per epoch of all runs. The `config.json`, `history.json` and `test_metrics.json` in `results/anticipation/`
+were made from the `history_*.pt` and `test_*.pt` files and, where available, the SLURM logs (`.out`, copied next to them) of each run.
 
 **Final models for Codabench**
 
@@ -296,7 +302,6 @@ files and, where available, the SLURM logs (`.out`, copied next to them) of each
 |---|---|---|
 | Aug. + LA, 3 epochs | `full_training/VideoMAE_Anti_Aug_logitAdj_FULL` (`EPOCHS=3`) | `anti_final_full_aug_logitadj_e3` |
 | Aug. + MW, 8 epochs (**final STA model**) | `full_training/VideoMAE_Anti_Aug_tempCont_FULL` (`EPOCHS=8`) | `anti_final_full_aug_tempcont_e8` |
-| Extra aug. (Mixup + CutMix + LS 0.1) + MW, `<n>` epochs | `full_training/VideoMAE_Anti_ExtraAug_tempCont_FULL` (`EPOCHS=<n>`) | `anti_final_full_extraaug_tempcont_e<n>` |
 
 
 
